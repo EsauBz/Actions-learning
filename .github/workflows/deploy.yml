@@ -1,0 +1,48 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # Nombre del workflow que aparecer\'e1 en la pesta\'f1a "Actions" de GitHub\
+name: Desplegar en GitHub Pages\
+\
+# Evento: Esto se ejecutar\'e1 cada vez que hagas un "push" a la rama "main"\
+on:\
+  push:\
+    branches:\
+      - main\
+\
+# Permisos: Le damos permiso a la action para que pueda escribir en nuestro repo para el despliegue\
+permissions:\
+  contents: read\
+  pages: write\
+  id-token: write\
+\
+# Trabajos (Jobs): Una lista de tareas a ejecutar. Solo tendremos una.\
+jobs:\
+  deploy:\
+    # El tipo de m\'e1quina virtual que usaremos. Ubuntu es la m\'e1s com\'fan y barata.\
+    runs-on: ubuntu-latest\
+\
+    # Pasos (Steps): La secuencia de acciones que realizar\'e1 nuestro trabajo.\
+    steps:\
+      # 1. Clona tu repositorio en la m\'e1quina virtual para que tenga acceso a tu c\'f3digo (index.html)\
+      - name: Checkout\
+        uses: actions/checkout@v4\
+\
+      # 2. Configura GitHub Pages para el despliegue\
+      - name: Setup Pages\
+        uses: actions/configure-pages@v5\
+\
+      # 3. Construye el "artefacto" (los archivos de tu web) para que Pages pueda usarlo\
+      - name: Upload artifact\
+        uses: actions/upload-pages-artifact@v3\
+        with:\
+          path: '.' # Sube todo lo que est\'e1 en la ra\'edz de tu proyecto\
+\
+      # 4. Despliega el artefacto en GitHub Pages\
+      - name: Deploy to GitHub Pages\
+        id: deployment\
+        uses: actions/deploy-pages@v4}
